@@ -1,0 +1,410 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WANESCKI — Filosofia Prática para Dominar a Procrastinação</title>
+    <meta name="description" content="Estratégias reais de filosofia prática e mudança comportamental para eliminar procrastinação, construir hábitos sólidos e desenvolver pensamento crítico. Ebook completo por R$10 + conteúdo diário no TikTok.">
+    
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card: #1c1c1c;
+            --text: #e5e5e5;
+            --accent: #7c3aed;     /* roxo premium shadow */
+            --gray: #777;
+            --border: #2a2a2a;
+            --transition: all 0.4s ease;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        .container { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
+
+        /* ==================== CABEÇALHO ==================== */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(15,15,15,0.96);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            z-index: 999;
+            transition: var(--transition);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.3rem 0;
+        }
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 900; 
+            color: white; 
+            letter-spacing: -0.5px;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+        }
+        .nav-menu a {
+            color: #bbb;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-menu a:hover { color: var(--accent); }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        .nav-menu a:hover::after { width: 100%; }
+
+        /* ==================== HERO ==================== */
+        #hero {
+            padding: 200px 20px 140px;
+            text-align: center;
+            background: linear-gradient(to bottom, #0f0f0f, #151515);
+        }
+        #hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ffffff, var(--accent), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.2rem;
+            line-height: 1.1;
+        }
+        #hero p {
+            font-size: 1.45rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: #ccc;
+        }
+
+        /* BOTÃO KIWIFY PRINCIPAL */
+        .btn-kiwify {
+            background: #000;
+            color: white;
+            padding: 20px 45px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 0 35px rgba(124,58,237,0.45);
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-kiwify:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 55px rgba(124,58,237,0.65);
+        }
+        .btn-kiwify img { height: 30px; }
+
+        /* BOTÃO TIKTOK */
+        .btn-tiktok {
+            background: linear-gradient(135deg, #fe2c55, #000000, #00f2ea);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 1.5rem;
+            transition: var(--transition);
+        }
+        .btn-tiktok:hover { transform: translateY(-3px); }
+        .btn-tiktok svg { width: 28px; height: 28px; }
+
+        /* ==================== SEÇÕES GERAIS ==================== */
+        section { padding: 110px 20px; }
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3.5rem;
+            color: white;
+            font-weight: 800;
+        }
+
+        /* Cards aprimorados */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+            gap: 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover { 
+            border-color: var(--accent); 
+            transform: translateY(-12px);
+            box-shadow: 0 15px 40px rgba(124,58,237,0.2);
+        }
+        .card h3 { 
+            color: var(--accent); 
+            margin-bottom: 1.2rem; 
+            font-size: 1.6rem; 
+            font-weight: 700;
+        }
+        .card p { color: #ddd; }
+
+        /* ==================== SEÇÃO SOBRE O EBOOK (NOVA) ==================== */
+        #sobre-ebook {
+            background: linear-gradient(to bottom, #151515, #0f0f0f);
+        }
+        #sobre-ebook .ebook-details {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+        #sobre-ebook ul {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        #sobre-ebook li {
+            padding: 1rem 0;
+            border-bottom: 1px dashed var(--border);
+            color: #ccc;
+            position: relative;
+            padding-left: 2rem;
+        }
+        #sobre-ebook li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* ==================== CTA EBOOK ==================== */
+        #ebook-cta {
+            background: linear-gradient(to bottom, #0f0f0f, #000);
+            text-align: center;
+        }
+
+        /* ==================== DEPOIMENTOS ==================== */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+            gap: 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        blockquote {
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: 18px;
+            border-left: 5px solid var(--accent);
+            font-style: italic;
+            font-size: 1.15rem;
+            position: relative;
+        }
+        blockquote:before {
+            content: '“';
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+        blockquote strong { display: block; margin-top: 1rem; color: var(--accent); }
+
+        /* ==================== RODAPÉ ==================== */
+        footer {
+            background: #000;
+            padding: 5rem 20px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        footer a { color: var(--accent); font-weight: 700; font-size: 1.2rem; }
+
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 3rem; }
+            .nav-menu { gap: 1.5rem; font-size: 0.9rem; }
+            .btn-kiwify, .btn-tiktok { padding: 16px 30px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== CABEÇALHO ==================== -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">WANESCKI</div>
+            <div class="nav-menu">
+                <a href="#hero">Início</a>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#sobre-ebook">Sobre o Ebook</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="https://pay.kiwify.com.br/przyzM5" target="_blank">Comprar</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="hero">
+        <div class="container">
+            <h1>Desperte sua mente <br>e conquiste o controle total</h1>
+            <p>Filosofia prática unida a estratégias científicas para acabar com a procrastinação, reprogramar hábitos e ativar pensamento crítico afiado. Transformação real em 30 dias.</p>
+            
+            <!-- BOTÃO PRINCIPAL DE COMPRA -->
+            <a href="https://pay.kiwify.com.br/przyzM5" target="_blank" rel="noopener" class="btn-kiwify">
+                <img src="https://kiwify.com.br/assets/logo-white.png" alt="Kiwify">
+                COMPRAR EBOOK — R$10
+            </a>
+            
+            <!-- BOTÃO TIKTOK -->
+            <a href="https://www.tiktok.com/@wanescki" target="_blank" rel="noopener" class="btn-tiktok">
+                <svg viewBox="0 0 2859 3333" fill="white"><path d="M2081 0c-157 0-312 1-466 4-227 4-454 33-674 87-253 62-496 163-715 299-247 153-472 351-662 590-150 189-270 398-348 623-66 191-106 389-118 590-13 215-4 430 26 643 37 263 124 518 255 749 146 257 351 483 602 658 231 161 484 280 753 343 224 52 452 78 682 78 124 0 247-9 369-26 194-28 386-81 569-158 248-105 482-253 689-441 189-171 351-371 479-593 108-187 188-387 236-596 41-179 62-361 62-545V0h-719z" fill="%23ff0050"/><path d="M1433 791c-110-73-180-191-208-317-7-31-11-63-13-94v-380h-567v2282c0 157-51 304-141 416-107 133-261 208-425 208-87 0-171-23-244-66-110-65-189-167-224-288-30-103-22-210 22-305 52-116 149-206 267-250 48-18 98-25 148-25 59 0 117 13 169 38 69 33 124 92 152 164 22 57 28 118 28 179v1005c0 118-30 234-86 327-69 114-181 191-306 218-77 16-156 7-227-26-98-46-170 133-200 238-25 87-14 178 31 255 57 97 149 164 252 185 51 10 104 8 154-6 73-21 134-69 169-132 28-50 40-109 40-169 0 118-46 231-128 314 82 73 183 110 288 110 123 0 242-49 329-136 98-98 152-231 152-371V791z" fill="%23ffffff"/><path d="M2123 1436c0-118-30-234-86-327-69-114-181-191-306-218-77-16-156-7-227 26-98 46-170 133-200 238-25 87-14 178 31 255 57 97 149 164 252 185 51 10 104 8 154-6 73-21 134-69 169-132 28-50 40-109 40-169v-853h-567v380c2 31 6 63 13 94 28 126 98 244 208 317 94 62 201 94 310 94 164 0 319-75 425-208 90-112 141-259 141-416v-1060h567v1780c0 184-21 366-62 545-48 209-128 409-236 596z" fill="%23ff0050"/></svg>
+                @wanescki no TikTok
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== BENEFÍCIOS PRÁTICOS ==================== -->
+    <section id="beneficios">
+        <div class="container">
+            <h2 class="section-title">Benefícios que você sente no dia 1</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Acabe com a procrastinação na raiz</h3>
+                    <p>Descubra por que seu cérebro resiste e use técnicas estoicas + ciência cognitiva para iniciar tarefas em segundos, sem força de vontade.</p>
+                </div>
+                <div class="card">
+                    <h3>Hábitos que duram para sempre</h3>
+                    <p>Micro-hábitos comprovados, planos semanais e rastreamento simples. Transforme rotinas caóticas em sistemas automáticos de sucesso.</p>
+                </div>
+                <div class="card">
+                    <h3>Pensamento crítico afiado</h3>
+                    <p>Reestruture crenças limitantes, tome decisões claras e evite armadilhas mentais. Filosofias de Aristóteles a Kahneman aplicadas no dia a dia.</p>
+                </div>
+                <div class="card">
+                    <h3>Mais foco e energia diária</h3>
+                    <p>Rituais de 5 minutos, gestão de dopamina e exercícios práticos para manter o pico de performance sem burnout.</p>
+                </div>
+                <div class="card">
+                    <h3>Resultados mensuráveis em 30 dias</h3>
+                    <p>Checklist diário, métricas de progresso e exemplos reais de quem já mudou. Garanta vitórias visíveis ou seu tempo de volta.</p>
+                </div>
+                <div class="card">
+                    <h3>Conteúdo extra no TikTok</h3>
+                    <p>Vídeos diários com reflexões rápidas, desafios e atualizações. Siga @wanescki e mantenha a motivação no piloto automático.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOBRE O EBOOK (BOTÃO NO MENU LEVA AQUI) ==================== -->
+    <section id="sobre-ebook">
+        <div class="container">
+            <h2 class="section-title">Tudo sobre o Ebook "O SILÊNCIO DA PROCASTINAÇÂO"</h2>
+            <div class="ebook-details">
+                <p style="font-size:1.3rem;color:#ddd;margin-bottom:2rem;">
+                    Um guia compacto e poderoso de <strong>com apenas 7 SLIDES</strong>. Escrito por Wanescki com base de pensamentos , testes reais.
+                </p>
+                <p style="margin-bottom:2rem;color:#ccc;">
+                    <strong>O que você recebe:</strong>
+                </p>
+                <ul>
+                    <li><strong>Módulo 1:</strong> Anatomia da procrastinação — Entenda os gatilhos emocionais e biológicos (com diagramas).</li>
+                    <li><strong>Módulo 2:</strong> Técnicas imediatas — Ritual de 5 minutos, regra dos 2 minutos, pomodoro estoico.</li>
+                    <li><strong>Módulo 3:</strong> Construção de hábitos — Sistema de micro-vitórias, cadeia inquebrável e 21 dias de desafio.</li>
+                    <li><strong>Módulo 4:</strong> Reestruturação cognitiva — 10 exercícios para questionar crenças e reprogramar a mente.</li>
+                    <li><strong>Módulo 5:</strong> Plano de 30 dias completo — Calendário imprimível, trackers e exemplos de rotina matinal/noturna.</li>
+                    
+                  <li><strong>Formato:</strong> PDF otimizado para celular, tablet ou impresso. Download imediato após compra.</li>
+                </ul>
+                <p style="margin-top:2rem;color:#bbb;">
+                    <strong>Por apenas R$10</strong> — Menos que um café. Pagamento 100% seguro via Kiwify. Se não mudar sua vida em 30 dias, peça reembolso (garantia incondicional).
+                </p>
+                <div style="text-align:center;margin-top:3rem;">
+                    <a href="https://pay.kiwify.com.br/przyzM5" target="_blank" rel="noopener" class="btn-kiwify">
+                        <img src="https://kiwify.com.br/assets/logo-white.png" alt="Kiwify">
+                        COMPRAR AGORA E BAIXAR
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CALL TO ACTION EBOOK ==================== -->
+    <section id="ebook-cta">
+        <div class="container">
+            <h2 class="section-title">Pronto para mudar de verdade?</h2>
+            <p style="max-width:800px;margin:2.5rem auto 3rem;font-size:1.4rem;color:#ccc;">
+                Milhares já começaram. Ebook + suporte contínuo no TikTok. Invista R$10 na sua versão mais forte.
+            </p>
+            <a href="https://pay.kiwify.com.br/przyzM5" target="_blank" rel="noopener" class="btn-kiwify">
+                <img src="https://kiwify.com.br/assets/logo-white.png" alt="Kiwify">
+                ACESSO IMEDIATO — R$10
+            </a>
+            <p style="margin-top:2rem;color:#888;font-size:1rem;">
+                ✅ Seguro • ✅ Vitalício • ✅ Garantia 30 dias
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== DEPOIMENTOS ==================== -->
+    <section id="depoimentos">
+        <div class="container">
+            <h2 class="section-title">Histórias reais de transformação</h2>
+            <div class="testimonials">
+                <blockquote>
+                    "Li em um fim de semana e já implementei o plano de 30 dias. Produtividade dobrou, procrastinação zero. Melhor investimento da vida."
+                    <strong>— Lucas Mendes, empreendedor</strong>
+                </blockquote>
+                <blockquote>
+                    "As técnicas de reestruturação mudaram como penso. Finalmente controlo minha mente em vez de ser controlado."
+                    <strong>— Ana Clara, estudante</strong>
+                </blockquote>
+                <blockquote>
+                    "Simples, prático e profundo. Os micro-hábitos viraram rotina automática. Recomendo para qualquer um cansado de enrolar."
+                    <strong>— Rafael Souza, profissional de TI</strong>
+                </blockquote>
+                <blockquote>
+                    "O bônus de áudio é ouro. Ouço toda manhã. Em 2 semanas, hábitos novos e energia o dia todo."
+                    <strong>— Beatriz Lima, coach</strong>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer>
+        <div class="container">
+            <p>Siga no TikTok para dicas diárias: <a href="https://www.tiktok.com/@wanescki" target="_blank" rel="noopener">@wanescki</a></p>
+            <p style="margin-top:1rem;">© 2025 WANESCKI — Filosofia em Ação. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
